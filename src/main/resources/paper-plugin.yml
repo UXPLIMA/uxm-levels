@@ -1,0 +1,91 @@
+name: uxmLevels
+version: '${version}'
+main: com.uxplima.levels.bootstrap.LevelsPlugin
+loader: com.uxplima.levels.bootstrap.LevelsLoader
+api-version: '26.2'
+authors: ['UXPLIMA']
+description: 'Experience, levels, rewards and prestige, on as many tracks as a server wants.'
+website: 'https://www.uxplima.com'
+folia-supported: true
+
+dependencies:
+  server:
+    floodgate:
+      load: BEFORE
+      required: false
+    Geyser-Spigot:
+      load: BEFORE
+      required: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    VaultUnlocked:
+      load: BEFORE
+      required: false
+    PlayerPoints:
+      load: BEFORE
+      required: false
+    EcoBits:
+      load: BEFORE
+      required: false
+    Treasury:
+      load: BEFORE
+      required: false
+    LuckPerms:
+      load: BEFORE
+      required: false
+    mcMMO:
+      load: BEFORE
+      required: false
+
+permissions:
+  uxmlevels.language:
+    description: 'Read this plugin in a language of your own.'
+    default: true
+  uxmlevels.admin.language:
+    description: Set or clear the language another player reads
+    default: op
+  uxmlevels.use:
+    description: Read your own level and open the windows this plugin draws
+    default: true
+  uxmlevels.track.*:
+    description: Earn on every track, including the ones an operator adds later
+    default: true
+
+  uxmlevels.others:
+    description: Read another player's level
+    default: op
+  uxmlevels.prestige:
+    description: Spend your levels to start again with a badge
+    default: true
+
+  uxmlevels.admin.*:
+    description: Everything an operator does with this plugin
+    default: op
+  uxmlevels.admin.give:
+    description: Give a player experience
+    default: op
+  uxmlevels.admin.take:
+    description: Take experience off a player
+    default: op
+  uxmlevels.admin.set:
+    description: Set a player's level outright
+    default: op
+  uxmlevels.admin.reset:
+    description: Start a player again on every track and take them off every board
+    default: op
+  uxmlevels.admin.boost:
+    description: Run a multiplier for a while
+    default: op
+  uxmlevels.admin.doctor:
+    description: Ask how this plugin is
+    default: op
+  uxmlevels.admin.version:
+    description: Read the version this server runs
+    default: op
+  uxmlevels.admin.reload:
+    description: Read the configuration and the tracks again
+    default: op
