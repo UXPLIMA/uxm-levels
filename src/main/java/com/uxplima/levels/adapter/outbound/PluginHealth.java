@@ -4,6 +4,7 @@ import java.util.function.BooleanSupplier;
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
+import com.uxplima.levels.application.message.Keys;
 import com.uxplima.uxmlib.health.HealthCheck;
 import com.uxplima.uxmlib.health.HealthResult;
 
@@ -15,16 +16,16 @@ public final class PluginHealth {
         return check(
                 "storage",
                 () -> answers.getAsBoolean()
-                        ? HealthResult.ok(where.get())
-                        : HealthResult.fail("the storage did not answer: no level and no experience is remembered"));
+                        ? HealthResult.ok(Keys.DOCTOR_STORAGE_ANSWERED, "where", where.get())
+                        : HealthResult.fail(Keys.DOCTOR_STORAGE_SILENT));
     }
 
     public static HealthCheck windows(IntSupplier read) {
         return check("windows", () -> {
             int count = read.getAsInt();
             return count == 0
-                    ? HealthResult.fail("no window was read: the menu cannot open")
-                    : HealthResult.ok(count + " read");
+                    ? HealthResult.fail(Keys.DOCTOR_WINDOWS_NONE)
+                    : HealthResult.ok(Keys.DOCTOR_WINDOWS_READ, "count", count);
         });
     }
 
@@ -32,9 +33,8 @@ public final class PluginHealth {
         return check(
                 "placeholders",
                 () -> published.getAsBoolean()
-                        ? HealthResult.ok("published")
-                        : HealthResult.warn("PlaceholderAPI is not on this server, so our placeholders publish"
-                                + " nothing: every other part of the plugin works"));
+                        ? HealthResult.ok(Keys.DOCTOR_PLACEHOLDERS_PUBLISHED)
+                        : HealthResult.warn(Keys.DOCTOR_PLACEHOLDERS_ABSENT));
     }
 
     private static HealthCheck check(String name, Supplier<HealthResult> answer) {
